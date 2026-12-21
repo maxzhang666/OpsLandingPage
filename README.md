@@ -1,0 +1,68 @@
+# CSM Landing Page
+
+AI 工具展示站：3D 星图 + 工具清单 + 管理后台。
+
+## 技术栈
+
+- **Nuxt 3** (SSR, Nitro)
+- **SQLite** (better-sqlite3 + Drizzle ORM)
+- **Three.js** (星图渲染)
+- **Docker** 部署
+
+## 开发
+
+```bash
+pnpm install
+pnpm dev
+```
+
+访问 http://localhost:3000
+
+管理后台： http://localhost:3000/admin
+- 开发模式默认免密（`import.meta.dev` 放行）
+- 生产环境需要 `NUXT_ADMIN_PASSWORD` 环境变量
+
+## 数据库
+
+SQLite 文件默认在 `data/app.db`（已 gitignore）。
+
+```bash
+# 查看/修改数据库
+sqlite3 data/app.db
+```
+
+## 环境变量
+
+| 变量 | 说明 | 默认 |
+|------|------|------|
+| `NUXT_ADMIN_PASSWORD` | 管理后台密码 | 无（dev 免密） |
+| `NUXT_ADMIN_SESSION_SECRET` | Session 签名密钥 | 用密码派生 |
+| `NUXT_DB_PATH` | SQLite 文件路径 | `./data/app.db` |
+| `NUXT_ADMIN_AUTH_DISABLED` | 关闭后台认证 | 仅 dev |
+
+## Docker
+
+```bash
+docker build -t csm-landing .
+docker run -d -p 3000:3000 -e NUXT_ADMIN_PASSWORD=xxx -v csm-data:/app/data csm-landing
+```
+
+## 管理后台功能
+
+- **星区** CRUD：名称、英文、颜色、排序
+- **星球** CRUD：名称、描述、链接、图标、状态、外观（类型/大小/行星环）
+- **站点设置**：标题、描述、品牌、联系邮箱、Hero 文案、CTA
+
+## API
+
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/api/universe` | GET | 公开数据（sectors + planets + settings） |
+| `/api/admin/auth/login` | POST | 登录 |
+| `/api/admin/auth/logout` | POST | 登出 |
+| `/api/admin/auth/status` | GET | 登录状态 |
+| `/api/admin/sectors` | GET/POST | 星区列表/创建 |
+| `/api/admin/sectors/:id` | GET/PUT/DELETE | 星区详情/更新/删除 |
+| `/api/admin/planets` | GET/POST | 星球列表/创建 |
+| `/api/admin/planets/:id` | GET/PUT/DELETE | 星球详情/更新/删除 |
+| `/api/admin/settings` | GET/PUT | 站点设置 |
