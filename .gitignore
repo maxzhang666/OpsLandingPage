@@ -18,8 +18,10 @@ logs
 .fleet
 .idea
 
-# Local database
-data/
+# Local database (SQLite files only; data/universe.json is committed)
+data/*.db
+data/*.db-shm
+data/*.db-wal
 
 # Local env files
 .env

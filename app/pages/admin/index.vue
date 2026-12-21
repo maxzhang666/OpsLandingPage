@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ArrowUpRight } from "@lucide/vue";
+import { ArrowUpRight, Download } from "@lucide/vue";
+import { toast } from "vue-sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +13,28 @@ interface Planet {
 
 const { data: sectors } = await useFetch<{ id: string }[]>("/api/admin/sectors");
 const { data: planets } = await useFetch<Planet[]>("/api/admin/planets");
+
+const exporting = ref(false);
+
+const exportUniverse = async () => {
+  exporting.value = true;
+  try {
+    const res = await fetch("/api/admin/export");
+    if (!res.ok) throw new Error("export failed");
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "universe.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("已导出 universe.json");
+  } catch {
+    toast.error("导出失败");
+  } finally {
+    exporting.value = false;
+  }
+};
 
 const stats = computed(() => {
   const list = planets.value ?? [];
@@ -31,6 +54,10 @@ const stats = computed(() => {
       </Button>
       <Button variant="outline" size="sm" class="h-8" as-child>
         <NuxtLink to="/admin/sectors?new=1">新建星区</NuxtLink>
+      </Button>
+      <Button variant="outline" size="sm" class="h-8" :disabled="exporting" @click="exportUniverse">
+        <Download class="size-4" />
+        {{ exporting ? "导出中…" : "导出 universe.json" }}
       </Button>
     </template>
 

@@ -24,6 +24,12 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    preset: 'node-server',
+    preset: process.env.NUXT_STATIC_DATA === '1' ? 'static' : 'node-server',
+    prerender: {
+      ignore: process.env.NUXT_STATIC_DATA === '1' ? ['/admin'] : [],
+    },
+  },
+  routeRules: {
+    '/admin/**': { ssr: false },
   },
 });

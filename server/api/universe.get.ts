@@ -1,9 +1,21 @@
 import { asc } from "drizzle-orm";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { getDb } from "../db";
 import { sectors, planets } from "../db/schema";
 import { getSettings } from "../utils/settings";
 
+const STATIC_DATA = resolve(process.cwd(), "data", "universe.json");
+
+function readStaticData(): unknown | null {
+  if (process.env.NUXT_STATIC_DATA !== "1" || !existsSync(STATIC_DATA)) return null;
+  return JSON.parse(readFileSync(STATIC_DATA, "utf8"));
+}
+
 export default defineEventHandler(async () => {
+  const staticData = readStaticData();
+  if (staticData) return staticData;
+
   const db = getDb();
   const [sectorRows, planetRows, siteSettings] = await Promise.all([
     db.select().from(sectors).orderBy(asc(sectors.ord), asc(sectors.createdAt)),

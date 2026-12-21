@@ -4,10 +4,10 @@ AI 工具展示站：3D 星图 + 工具清单 + 管理后台。
 
 ## 技术栈
 
-- **Nuxt 3** (SSR, Nitro)
+- **Nuxt 3** (SSR + SSG 双模式)
 - **SQLite** (better-sqlite3 + Drizzle ORM)
 - **Three.js** (星图渲染)
-- **Docker** 部署
+- **Docker** 部署 / **Vercel** 静态部署
 
 ## 开发
 
@@ -21,6 +21,34 @@ pnpm dev
 管理后台： http://localhost:3000/admin
 - 开发模式默认免密（`import.meta.dev` 放行）
 - 生产环境需要 `NUXT_ADMIN_PASSWORD` 环境变量
+
+## 静态部署（Vercel）
+
+站点支持纯静态生成，不依赖数据库，适合 Vercel / GitHub Pages 托管。
+
+### 工作流
+
+1. 在后台（Docker 本地运行）编辑数据
+2. 概览页点击 **「导出 universe.json」** 下载数据文件
+3. 将文件放入仓库 `data/universe.json`
+4. `git push` → GitHub Actions 自动构建并推送到 `deploy` 分支
+5. Vercel 监听 `deploy` 分支 → 自动发布
+
+### Vercel 配置
+
+- **Framework Preset**: Other
+- **Build Command**: 留空（产物已由 CI 生成）
+- **Output Directory**: 留空
+- **监听分支**: `deploy`
+
+### 本地验证
+
+```bash
+# 先在 data/universe.json 放入数据文件
+NUXT_STATIC_DATA=1 pnpm generate
+# 产物在 .output/public/
+npx serve .output/public
+```
 
 ## 数据库
 
