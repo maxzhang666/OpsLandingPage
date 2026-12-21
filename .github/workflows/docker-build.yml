@@ -3,7 +3,19 @@ name: Docker Build & Push
 on:
   push:
     branches:
-      - master
+      - main
+    paths:
+      - 'app/**'
+      - 'server/**'
+      - 'docker/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'nuxt.config.ts'
+      - 'drizzle.config.ts'
+      - 'tsconfig.json'
+      - 'uno.config.ts'
+      - 'tailwind.config.ts'
+      - '.github/workflows/docker-build.yml'
   workflow_dispatch:
 
 env:
