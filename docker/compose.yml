@@ -1,0 +1,20 @@
+services:
+  landing-page:
+    image: ghcr.io/maxzhang666/ops-landing-page:latest
+    # 本地构建时改用下面两行，并注释掉上面的 image
+    # build:
+    #   context: ..
+    #   dockerfile: docker/Dockerfile
+    container_name: ops-landing-page
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NUXT_ADMIN_PASSWORD: ${NUXT_ADMIN_PASSWORD:?set NUXT_ADMIN_PASSWORD}
+      NUXT_ADMIN_SESSION_SECRET: ${NUXT_ADMIN_SESSION_SECRET:-}
+      NUXT_DB_PATH: /app/data/app.db
+    volumes:
+      - csm-data:/app/data
+
+volumes:
+  csm-data:

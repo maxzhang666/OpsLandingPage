@@ -55,12 +55,20 @@ docker run -d -p 3000:3000 \
 ### 本地构建
 
 ```bash
-docker build -t ops-landing-page .
+docker build -f docker/Dockerfile -t ops-landing-page .
 docker run -d -p 3000:3000 \
   -e NUXT_ADMIN_PASSWORD=YOUR_SECRET \
   -v csm-data:/app/data \
   ops-landing-page
 ```
+
+### Docker Compose
+
+```bash
+cd docker
+NUXT_ADMIN_PASSWORD=YOUR_SECRET docker compose up -d
+```
+模板：`docker/compose.yml`（本地构建可切换为 `build` 模式）。
 
 ### GitHub Actions CI
 
