@@ -43,11 +43,5 @@
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "unocss": "^66.14.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "better-sqlite3",
-      "esbuild"
-    ]
   }
 }
