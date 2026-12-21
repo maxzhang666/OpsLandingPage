@@ -42,10 +42,34 @@ sqlite3 data/app.db
 
 ## Docker
 
+### 使用 GHCR 镜像
+
 ```bash
-docker build -t csm-landing .
-docker run -d -p 3000:3000 -e NUXT_ADMIN_PASSWORD=xxx -v csm-data:/app/data csm-landing
+docker pull ghcr.io/maxzhang666/ops-landing-page:latest
+docker run -d -p 3000:3000 \
+  -e NUXT_ADMIN_PASSWORD=YOUR_SECRET \
+  -v csm-data:/app/data \
+  ghcr.io/maxzhang666/ops-landing-page:latest
 ```
+
+### 本地构建
+
+```bash
+docker build -t ops-landing-page .
+docker run -d -p 3000:3000 \
+  -e NUXT_ADMIN_PASSWORD=YOUR_SECRET \
+  -v csm-data:/app/data \
+  ops-landing-page
+```
+
+### GitHub Actions CI
+
+推送到 `master` 分支（或手动触发 `workflow_dispatch`）时自动构建并推送到 GitHub Container Registry，只发布 `latest` 标签。
+
+- 工作流：`.github/workflows/docker-build.yml`
+- 镜像：`ghcr.io/<owner>/ops-landing-page:latest`
+- 无需额外 Secrets，使用内置 `GITHUB_TOKEN`
+- 首次推送后需在仓库 Packages 中把该镜像设为 public，否则匿名 `docker pull` 会 401
 
 ## 管理后台功能
 
