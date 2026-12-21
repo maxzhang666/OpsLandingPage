@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Bt as e,P as t,V as n,at as r,bt as i,lt as a,z as o}from"#entry";import{C as s,t as c,u as l}from"./CtYa54VY.js";var u=n({__name:`admin`,setup(n){return(n,u)=>(r(),t(e(s),null,{default:i(()=>[o(c),o(e(l),{class:`@container/content has-data-[layout=fixed]:h-svh has-data-[layout=fixed]:overflow-hidden`},{default:i(()=>[a(n.$slots,`default`)]),_:3})]),_:3}))}});export{u as default};

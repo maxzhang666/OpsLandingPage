@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{m as e,p as t}from"#entry";function n(){let n=t(),r=e();return{get:e=>{let t=n.query[e];return typeof t==`string`?t:Array.isArray(t)?t[0]??``:``},getList:e=>{let t=n.query[e];return(Array.isArray(t)?t:typeof t==`string`?[t]:[]).flatMap(e=>typeof e==`string`?e.split(`,`):[]).filter(Boolean)},set:e=>{let t={};for(let[e,r]of Object.entries(n.query))typeof r==`string`&&(t[e]=r);for(let[n,r]of Object.entries(e))r===null||r===``||Array.isArray(r)&&r.length===0?delete t[n]:t[n]=Array.isArray(r)?r.join(`,`):r;r.replace({query:t})}}}export{n as t};
